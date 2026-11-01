@@ -39,6 +39,9 @@ type SendOptions struct {
 	// To is the list of recipients
 	To []string
 
+	// ReplyTo is the list of addresses replies should be sent to
+	ReplyTo []string
+
 	// Bcc is the list of BCC recipients
 	Bcc []string
 
@@ -108,6 +111,7 @@ func (s *SMTPSender) Send(options SendOptions) error {
 	e := email.NewEmail()
 	e.From = options.From
 	e.To = options.To
+	e.ReplyTo = options.ReplyTo
 	e.Bcc = options.Bcc
 	e.Cc = options.Cc
 	e.Subject = options.Subject
