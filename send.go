@@ -2,6 +2,7 @@ package email
 
 import (
 	"errors"
+	"net/mail"
 	"net/smtp"
 
 	"log/slog"
@@ -33,7 +34,8 @@ type SendOptions struct {
 	// From is the email sender
 	From string
 
-	// FromName is the name of the sender (unused for now)
+	// FromName is the display name of the sender. When set, the From header
+	// is formatted as "FromName <From>".
 	FromName string
 
 	// To is the list of recipients
@@ -110,6 +112,9 @@ func (s *SMTPSender) Send(options SendOptions) error {
 
 	e := email.NewEmail()
 	e.From = options.From
+	if options.FromName != "" {
+		e.From = (&mail.Address{Name: options.FromName, Address: options.From}).String()
+	}
 	e.To = options.To
 	e.ReplyTo = options.ReplyTo
 	e.Bcc = options.Bcc
